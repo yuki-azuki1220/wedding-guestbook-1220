@@ -75,6 +75,79 @@ body {
   text-align: center;
 }
 
+/* ---------- 公開前のカウントダウン ---------- */
+
+.coming-soon-screen {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--color-ivory);
+}
+
+.coming-soon-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 48px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-white);
+}
+
+.coming-soon-label {
+  margin: 0 0 18px;
+  color: var(--color-green-dark);
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.coming-soon-title {
+  margin: 0 0 18px;
+  color: var(--color-bordeaux);
+  font-family: var(--font-en);
+  font-size: 38px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.coming-soon-description {
+  margin: 0 0 30px;
+  color: var(--color-text-soft);
+  font-family: var(--font-jp);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 4px;
+  border-radius: 8px;
+  background: var(--color-green);
+  color: var(--color-text);
+}
+
+.countdown-item span {
+  font-family: var(--font-en);
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-item small {
+  font-size: 11px;
+}
+
 /* ---------- 入力画面 ---------- */
 
 .title-en {

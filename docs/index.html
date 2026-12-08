@@ -7,7 +7,21 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
+  <section id="coming-soon-screen" class="coming-soon-screen" aria-live="polite">
+    <div class="coming-soon-card">
+      <p class="coming-soon-label">WE ARE GETTING MARRIED</p>
+      <h1 class="coming-soon-title">Coming Soon</h1>
+      <p class="coming-soon-description">披露宴開始まで、もうしばらくお待ちください</p>
+      <div class="countdown" aria-label="披露宴開始までのカウントダウン">
+        <div class="countdown-item"><span id="countdown-days">00</span><small>日</small></div>
+        <div class="countdown-item"><span id="countdown-hours">00</span><small>時間</small></div>
+        <div class="countdown-item"><span id="countdown-minutes">00</span><small>分</small></div>
+        <div class="countdown-item"><span id="countdown-seconds">00</span><small>秒</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app" id="guest-app" hidden>
     <section id="input-screen" class="screen">
       <div class="top-illustration" aria-hidden="true">
         <img src="./images/wedding.svg" alt="" class="wedding-illustration">
@@ -40,6 +54,33 @@
   </div>
 
   <script>
+    // 披露宴の開始日時に変更してください（日本時間、+09:00）。
+    const RECEPTION_START_AT = "2027-01-01T00:00:00+09:00";
+    const comingSoonScreen = document.querySelector("#coming-soon-screen");
+    const guestApp = document.querySelector("#guest-app");
+    const receptionStart = new Date(RECEPTION_START_AT).getTime();
+
+    function updateComingSoon() {
+      const remaining = receptionStart - Date.now();
+      if (remaining <= 0) {
+        comingSoonScreen.hidden = true;
+        guestApp.hidden = false;
+        return;
+      }
+
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      document.querySelector("#countdown-days").textContent = String(days).padStart(2, "0");
+      document.querySelector("#countdown-hours").textContent = String(hours).padStart(2, "0");
+      document.querySelector("#countdown-minutes").textContent = String(minutes).padStart(2, "0");
+      document.querySelector("#countdown-seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateComingSoon();
+    setInterval(updateComingSoon, 1000);
+
     const form = document.querySelector("#guest-form");
     const nameInput = document.querySelector("#name");
     const keywordInput = document.querySelector("#password");
